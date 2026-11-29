@@ -1,28 +1,33 @@
 #include <stdio.h>
 #include "matrixfunc.h"
 
-void size(int *pnt, int *pnt1) {
-    int i, i1;
-    if(scanf("%d %d", &i, &i1)==2) {
-        *pnt = i;
-        *pnt1 = i1;
+int size(int *rows, int *cols) {
+    int r, c;
+    if(scanf("%d %d", &r, &c)==2) {
+        if((r > SIZE) || (c > SIZE)) {
+            return 0;
+        } else {
+            *rows = r;
+            *cols = c;
+            return 1;
+        }
     }
 }
-void full(int arr[], int rows, int cows) {
+void full(int *matptr, int rows, int cols) {
     int i1;
     printf("Введите число: ");
-    for(int r = 0; r < rows; r++) {
-        for(int c = 0; c < cows; c++){
-            if(scanf("%d", &i1)==1) {
-                *(arr + r*rows + c) = i1;
+    if(scanf("%d", &i1)==1) {
+        for(int r = 0; r < rows; r++) {
+            for(int c = 0; c < cols; c++) {
+                *(matptr + r*cols + c) = i1;
             }
         }
     }
 }
-void show(int arr[], int rows, int cols) {
+void show(int *matptr, int rows, int cols) {
     for(int r = 0; r < rows; r++) {
         for(int c = 0; c < cols; c++) {
-            printf("%d | %d | %d | %p\n", r, c, *(arr + r*cols + c), (arr + r*cols + c));
+            printf("%d | %d | %d | %p\n", r, c, *(matptr + r*cols + c), (matptr + r*cols + c));
         }
     }
 }
@@ -46,4 +51,16 @@ void avg(int *matptr, size_t rows, size_t cols, double sum[]) {
         *(sum + c) = (double)sum1 / rows;
         sum1 = 0;
     }
+}
+int last(int *matptr, size_t rows, size_t cols, int *pi, int *pj)
+{
+    int found = 0;
+    for (int i = 0; i < rows; i++)
+        for (int j = 0; j < cols; j++)
+            if (*(matptr + i * cols + j) < 0) {
+                *pi = i;
+                *pj = j;
+                found = 1;
+            }
+    return found;
 }

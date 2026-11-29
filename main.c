@@ -1,14 +1,13 @@
 #include <stdio.h>
 #include "matrixfunc.h"
+#define SIZE 50
 
 int main(void)
 {
-    int arr[50] = {0};
+    int arr[SIZE][SIZE] = {0};
     char b;
-    int j, i;
-    double sum[50] = {0};
-    int n1[50] = {0};
-    int n2[50] = {0};
+    int rows = 0, cols = 0;
+    double sum[SIZE] = {0};
     do
     {
         printf("a Задать размер матрицы (строки, столбцы)\n");
@@ -27,25 +26,41 @@ int main(void)
         {
         case 'a':
             printf("Задайте размер матрицы\n");
-            size(&j, &i);
+            if ((size(&rows, &cols)) == 0)
+            {
+                printf("Ошибка\n");
+            }
+            else
+            {
+                printf("Размер успешно задан\n");
+            }
             break;
         case 'b':
-            full(arr, j, i);
+            full(&arr[0][0], rows, cols);
             break;
         case 'c':
-            show(arr, j, i);
+            show(&arr[0][0], rows, cols);
             break;
         case 'd':
-            avg(arr, j, i, sum);
-            for (int k = 0; k < i; k++)
+            avg(&arr[0][0], rows, cols, sum);
+            for (int k = 0; k < cols; k++)
             {
                 printf("%f\n", sum[k]);
             }
             break;
         case 'e':
-            printf("%d\n", kolvo(arr, j, i));
+            printf("%d\n", kolvo(&arr[0][0], rows, cols));
             break;
         case 'f':
+            int pi, pj;
+            if (last(&arr[0][0], rows, cols, &pi, &pj))
+            {
+                printf("Cтрока %d, столбец %d\n", pi, pj);
+            }
+            else
+            {
+                printf("отрицательных нет\n");
+            }
             break;
         default:
             break;
