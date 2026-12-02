@@ -15,11 +15,12 @@ int size(int *rows, int *cols) {
 }
 void full(int *matptr, int rows, int cols) {
     int i1;
-    printf("Введите число: ");
-    if(scanf("%d", &i1)==1) {
-        for(int r = 0; r < rows; r++) {
-            for(int c = 0; c < cols; c++) {
+    for(int r = 0; r < rows; r++) {
+        for(int c = 0; c < cols; c++) {
+            printf("Введите число: ");
+            if(scanf("%d", &i1)==1) {
                 *(matptr + r*cols + c) = i1;
+                printf("%d | %d | %d | %p\n", r, c,  *(matptr + r*cols + c), (matptr + r*cols + c));
             }
         }
     }
